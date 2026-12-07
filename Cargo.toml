@@ -1,0 +1,23 @@
+[package]
+name = "oxipod-sys"
+version = "0.1.0"
+edition = "2024"
+description = "Distro-agnostic Linux hardware discovery, OS backend adapters, and oxipod-sysd IPC daemon."
+license = "GPL-3.0-only"
+repository = "https://github.com/Oxipod/oxipod-sys"
+readme = "README.md"
+keywords = ["oxipod", "linux", "hardware", "drm", "bluez"]
+categories = ["os::linux-apis", "hardware-support"]
+
+[dependencies]
+oxipod-core = { path = "../oxipod-core" }
+thiserror = "2"
+tracing = "0.1"
+zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
